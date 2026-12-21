@@ -146,7 +146,7 @@ footer img{height:40px;width:auto}
 <header>
   <div class="wrap">
     <a class="brand" href="#top"><img src="images/logo-cream.png" alt="">Kow Loon</a>
-    <nav aria-label="Sections"><a href="#menu">Menu</a><a href="#dine">Dine in</a><a href="#visit">Hours &amp; directions</a></nav>
+    <nav aria-label="Sections"><a href="#menu">Menu</a><a href="#visit">Hours &amp; directions</a></nav>
     <a class="btn call" id="call" href="tel:+15596272273" aria-label="Show our phone number">Call</a>
   </div>
 </header>
@@ -301,14 +301,16 @@ footer img{height:40px;width:auto}
     : (today === 0 ? "Closed for today. Open Tuesday at 11:00 AM" : "Closed for today. Open tomorrow at 11:00 AM");
 
   // Highlight the menu tab for the section on screen
-  const tabs = [...document.querySelectorAll("#tabs a")];
+  const tabBar = document.getElementById("tabs");
+  const tabs = [...tabBar.querySelectorAll("a")];
   const tabObs = new IntersectionObserver(es => {
     es.forEach(e => {
       if (!e.isIntersecting) return;
       tabs.forEach(a => {
         const on = a.getAttribute("href") === "#" + e.target.id;
         a.classList.toggle("on", on);
-        if (on) a.scrollIntoView({block:"nearest", inline:"nearest"});
+        // Scroll only the tab bar sideways; scrolling the page here would stop a jump to another section
+        if (on) tabBar.scrollLeft = a.offsetLeft - tabBar.clientWidth / 2 + a.offsetWidth / 2;
       });
     });
   }, {rootMargin:"-130px 0px -70% 0px"});
