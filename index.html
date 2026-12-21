@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kow Loon Chinese Restaurant</title>
+<meta name="claude:search" content="A one-page website for a family Chinese restaurant serving Mandarin and Cantonese food. Visitors read the full menu with Chinese and English dish names, prices and hot and spicy marks, open pictures of the printed menus, and find hours, phone and directions. Deep red and cream, with a gold dragon and phoenix medallion.">
+<meta name="description" content="Kow Loon Chinese Restaurant in Visalia, California. Mandarin and Cantonese cuisine. Dine in or take out, Tuesday to Sunday.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Crimson+Pro:wght@400;600;700&family=Noto+Serif+TC:wght@400;700&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --red:#8c1228; --red-deep:#5e0a1a; --cream:#f6ecd9; --gold:#c9922e;
+  --bg:light-dark(#fbf6ec,#1d0a0f); --card:light-dark(#fffdf8,#2a1016);
+  --ink:light-dark(#2a1214,#f3e6d0); --soft:light-dark(#6e5650,#c7b29c);
+  --line:light-dark(#e6d6bd,#4a232b); --accent:light-dark(#8c1228,#e8a0a8);
+  --serif:"Crimson Pro","Palatino Linotype",Palatino,"Book Antiqua","URW Palladio L",Georgia,serif;
+  --display:"Cormorant Garamond","Palatino Linotype",Palatino,Georgia,serif;
+  --zh:"Noto Serif TC","Songti TC","STSong","PMingLiU","Noto Serif TC","Noto Serif CJK TC",serif;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--serif);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(40px,6vw,88px)}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px)}
+.zh{font-family:var(--zh)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;border:2px solid currentColor;font:inherit;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;background:none;color:inherit}
+.btn.solid{background:var(--cream);color:var(--red-deep);border-color:var(--cream)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.chili{display:inline-block;width:.8em;height:.8em;vertical-align:-.05em;color:#c8102e;flex:none}
+:root[data-theme=dark] .chili{color:#ff5a6e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chili{color:#ff5a6e}}
+
+/* top bar */
+header{position:sticky;top:0;z-index:5;background:var(--red-deep);color:var(--cream)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
+header .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:19px;margin-right:auto}
+header .brand img{height:34px;width:auto}
+header nav{display:flex;gap:18px;font-size:16px}
+header nav a{text-decoration:none;padding:10px 0}
+header nav a:hover{text-decoration:underline}
+header .call{min-height:40px;padding:6px 14px}
+@media(max-width:640px){header nav{display:none}}
+
+/* hero */
+.hero{background:radial-gradient(120% 90% at 75% 40%,#a3172f 0%,var(--red) 45%,var(--red-deep) 100%);color:var(--cream);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,56px);padding-block:clamp(36px,6vw,80px)}
+.hero .kicker{font-family:var(--zh);font-size:clamp(28px,4vw,44px);letter-spacing:.3em;color:#e9c37a;margin-bottom:10px}
+.hero h1{font-size:clamp(40px,6.2vw,72px);line-height:1.02}
+.hero h1 span{display:block;font-size:.48em;font-weight:400;margin-top:10px}
+.hero p.lead{font-size:clamp(18px,1.8vw,21px);max-width:34em;margin:20px 0 26px;color:#f1ddc4}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:8px 16px;border-radius:999px;background:rgba(0,0,0,.22);font-size:16px}
+.status i{width:10px;height:10px;border-radius:50%;background:#9be3a0;flex:none}
+.status.closed i{background:#f2a65a}
+.medal{justify-self:center;width:min(100%,400px);aspect-ratio:760/785;position:relative}
+.medal::before{content:"";position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(circle,rgba(233,195,122,.28),rgba(233,195,122,0) 65%)}
+.medal img{position:relative;width:100%;height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
+.motto{background:var(--red-deep);color:#e9c37a;text-align:center;font-size:clamp(17px,2vw,22px);padding:14px 16px;letter-spacing:.02em}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.medal{width:min(78%,340px);grid-row:1}}
+
+/* dine-in */
+.dine .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,64px);align-items:start}
+.dine p{color:var(--soft);font-size:18px;max-width:32em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.fact b{display:block;font-size:clamp(28px,3vw,38px);color:var(--accent);line-height:1.05}
+.fact span{display:block;margin-top:8px;font-size:16px}
+@media(max-width:860px){.dine .wrap{grid-template-columns:1fr}}
+@media(max-width:560px){.facts{grid-template-columns:1fr}}
+
+/* menu */
+.menu{background:var(--card);border-block:1px solid var(--line)}
+.menu-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px;margin-bottom:22px}
+.menu-head p{margin:8px 0 0;color:var(--soft)}
+.pics{display:flex;flex-wrap:wrap;gap:10px}
+.pics .btn{color:var(--accent)}
+.tabs{position:sticky;top:60px;z-index:4;background:var(--card);display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin-bottom:8px;border-bottom:1px solid var(--line);scrollbar-width:thin}
+.tabs a{flex:none;text-decoration:none;padding:9px 14px;border-radius:999px;font-size:15px;border:1px solid var(--line);white-space:nowrap}
+.tabs a:hover,.tabs a.on{background:var(--red);border-color:var(--red);color:var(--cream)}
+.sec{padding-top:34px}
+.sec h3{font-size:clamp(26px,3vw,34px);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;color:var(--accent)}
+.sec h3 .zh{font-size:.8em;font-weight:400;color:var(--soft)}
+.sec .note{color:var(--soft);font-size:16px;margin:6px 0 0}
+.sec h4{font-size:21px;margin:26px 0 0}
+.items{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+.items li{padding:11px 0;border-bottom:1px dotted var(--line)}
+.row{display:flex;align-items:baseline;gap:10px}
+.row .zh{flex:none;color:var(--soft);font-size:15px;min-width:4.6em}
+.row .en{font-weight:700}
+.row .pr{margin-left:auto;padding-left:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.items .desc{margin:3px 0 0;color:var(--soft);font-size:15px;padding-left:calc(4.6em + 10px)}
+.items.nozh .desc{padding-left:0}
+@media(max-width:760px){.items{grid-template-columns:1fr}}
+@media(max-width:420px){.row .zh{min-width:0}.items .desc{padding-left:0}}
+.combos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:16px}
+.combo{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--bg)}
+.combo .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.combo .top b{font-size:19px}
+.combo .top span{color:var(--accent);font-weight:700;white-space:nowrap}
+.combo .sub{color:var(--soft);font-size:15px;margin:4px 0 0}
+.combo ul{margin:10px 0 0;padding-left:18px;font-size:16px}
+.legend{display:flex;align-items:center;gap:6px;font-size:16px;color:var(--soft)}
+
+/* visit */
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.hours{list-style:none;margin:18px 0 0;padding:0;max-width:420px}
+.hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:18px}
+.hours li.today{color:var(--accent);font-weight:700}
+.hours li.off span:last-child{color:var(--soft)}
+.place{background:var(--red);color:var(--cream);border-radius:18px;padding:clamp(22px,3vw,36px)}
+.place address{font-style:normal;font-size:clamp(20px,2.2vw,26px);line-height:1.35;margin:14px 0 18px}
+.place .phone{font-size:clamp(24px,2.8vw,32px);font-weight:700;text-decoration:none;display:inline-block;margin-bottom:20px}
+.place .cta{display:flex;flex-wrap:wrap;gap:12px}
+.place p{color:#f1ddc4;font-size:16px;margin:18px 0 0}
+.map{grid-column:1/-1;position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);aspect-ratio:16/7;min-height:280px}
+.map span{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-size:16px;padding:16px;text-align:center}
+.map iframe{position:relative;z-index:1;width:100%;height:100%;border:0}
+@media(max-width:760px){.visit .wrap{grid-template-columns:1fr}.map{aspect-ratio:4/3}}
+
+footer{background:var(--red-deep);color:#e8d3b6;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-block:26px}
+footer img{height:40px;width:auto}
+
+/* menu pictures viewer */
+.viewer{position:fixed;inset:0;z-index:20;background:rgba(20,5,8,.94);display:none;flex-direction:column;color:#fff}
+.viewer.open{display:flex}
+.viewer .bar{display:flex;align-items:center;gap:12px;padding:10px 16px}
+.viewer .bar b{margin-right:auto;font-size:17px}
+.viewer .bar button{min-height:44px;min-width:44px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:none;color:#fff;font:inherit;font-size:16px;cursor:pointer;padding:0 16px}
+.strip{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0}
+.strip figure{flex:0 0 100%;scroll-snap-align:center;margin:0;display:flex;align-items:center;justify-content:center;padding:8px 16px 20px;overflow:auto}
+.strip img{max-height:100%;width:auto;max-width:100%;object-fit:contain;background:#fff;border-radius:4px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="images/logo-cream.png" alt="">Kow Loon</a>
+    <nav aria-label="Sections"><a href="#menu">Menu</a><a href="#dine">Dine in</a><a href="#visit">Hours &amp; directions</a></nav>
+    <a class="btn call" id="call" href="tel:+15596272273" aria-label="Show our phone number">Call</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="kicker">九龍</div>
+        <h1>Kow Loon Chinese Restaurant<span>Mandarin &amp; Cantonese cuisine in Visalia</span></h1>
+        <p class="lead">Come in for a lunch plate, bring the family for dinner, or call ahead and pick it up. We're open Tuesday through Sunday.</p>
+        <div class="cta">
+          <a class="btn solid" href="#menu">See the menu</a>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=2300+E+Mineral+King+Ave+Visalia+CA+93292" target="_blank" rel="noopener">Get directions</a>
+        </div>
+        <div class="status" id="status"><i></i><span>Tuesday to Sunday, 11:00 AM to 8:30 PM</span></div>
+      </div>
+      <div class="medal"><img src="images/medallion.png" alt="Kow Loon's dragon and phoenix emblem" width="760" height="785"></div>
+    </div>
+  </section>
+  <div class="motto">Good food · Good portions · Good price</div>
+
+  <section class="dine band" id="dine">
+    <div class="wrap">
+      <div>
+        <h2>Bring the whole table</h2>
+        <p>Our family dinners are made for sharing: soup, appetizers and a spread of entrées for two to six people. Come in at lunch for a full plate with soup and rice, or any time for the sizzling plates and clay pots.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>$24.50</b><span>per person for the Special Mandarin Dinner, two or more</span></div>
+        <div class="fact"><b>2 to 6</b><span>people for the Authentic Chinese Dinner, from $49.00 for two</span></div>
+        <div class="fact"><b>$12.50</b><span>lunch combinations with soup, 11:00 AM to 4:00 PM</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu band" id="menu">
+    <div class="wrap">
+      <div class="menu-head">
+        <div>
+          <h2>Menu</h2>
+          <p class="legend"><svg class="chili" viewBox="0 0 24 24" aria-hidden="true"><use href="#chili"/></svg> Hot &amp; spicy</p>
+        </div>
+        <div class="pics">
+          <button class="btn" type="button" data-set="dinner">+ Printed dinner menu</button>
+          <button class="btn" type="button" data-set="togo">+ Printed to-go menu</button>
+        </div>
+      </div>
+      <nav class="tabs" id="tabs" aria-label="Menu sections"></nav>
+      <div id="menu-body"></div>
+      <p class="note" style="margin-top:30px;color:var(--soft)">Prices are from our current printed menu and may change.</p>
+    </div>
+  </section>
+
+  <section class="visit band" id="visit">
+    <div class="wrap">
+      <div>
+        <h2>Hours</h2>
+        <ul class="hours" id="hours"></ul>
+        <p class="note" style="color:var(--soft);margin-top:14px">Lunch menu 11:00 AM to 4:00 PM.</p>
+      </div>
+      <div class="place">
+        <h2>Come visit</h2>
+        <address>2300 E. Mineral King Avenue<br>Visalia, California 93292</address>
+        <a class="phone" href="tel:+15596272273">(559) 627-2273</a>
+        <div class="cta">
+          <a class="btn solid" href="https://www.google.com/maps/search/?api=1&amp;query=2300+E+Mineral+King+Ave+Visalia+CA+93292" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn" href="tel:+15596272273">Call us</a>
+        </div>
+        <p>Dine in or take out. No soup with take-out orders.</p>
+      </div>
+      <div class="map">
+        <iframe title="Map to Kow Loon Chinese Restaurant" src="https://www.google.com/maps?q=Kow+Loon+Chinese+Restaurant,+2300+E+Mineral+King+Ave,+Visalia,+CA+93292&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <span>The map shows here on the live website.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="images/logo-cream.png" alt="Kow Loon">
+    <span>Kow Loon Chinese Restaurant · 2300 E. Mineral King Avenue, Visalia, CA 93292 · (559) 627-2273</span>
+  </div>
+</footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Printed menu">
+  <div class="bar">
+    <b id="viewer-title">Printed menu</b>
+    <button type="button" id="prev" aria-label="Previous page">‹</button>
+    <span id="count"></span>
+    <button type="button" id="next" aria-label="Next page">›</button>
+    <button type="button" id="close">Close</button>
+  </div>
+  <div class="strip" id="strip"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="chili" viewBox="0 0 24 24"><path fill="currentColor" d="M17.6 3.2c.5-.6 1.4-.3 1.4.5 0 .7-.4 1.2-.9 1.5 1.5.9 2.3 2.6 1.9 4.6-.9 5-6.2 10.3-15.3 11.9-1.2.2-1.6-1.3-.6-1.8 4.6-2.3 7.3-5.6 8.8-9.6.9-2.4 2.6-3.9 4.8-4.2.1-1.2-.2-2.2-.1-2.9z"/><path fill="#3f8f3a" d="M15.6 6.3c.6-1.6 2.2-2.4 3.9-2.1-.2 1-.9 1.7-1.7 2 .9.3 1.6 1 1.9 1.9-1.4.1-2.8-.5-4.1-1.8z"/></symbol>
+</svg>
+
+<script src="menu.js"></script>
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const chili = '<svg class="chili" viewBox="0 0 24 24" role="img" aria-label="hot and spicy"><use href="#chili"/></svg>';
+  const money = p => /^\d/.test(p) ? "$" + p : p;
+  // "*" after a name in a combo list means hot & spicy
+  const star = t => esc(t).replace(/\*/g, " " + chili);
+
+  const item = ([zh, en, price, hot, desc]) => `
+    <li><div class="row">${zh ? `<span class="zh">${esc(zh)}</span>` : ""}<span class="en">${esc(en)}${hot ? " " + chili : ""}</span><span class="pr">${esc(price)}</span></div>
+    ${desc ? `<p class="desc">${esc(desc)}</p>` : ""}</li>`;
+
+  const combo = c => `
+    <div class="combo"><div class="top"><b>${esc(c.name)}</b><span>${esc(money(c.price))}</span></div>
+    ${c.sub ? `<p class="sub">${esc(c.sub)}</p>` : ""}
+    <ul>${c.items.map(i => `<li>${star(i)}</li>`).join("")}</ul></div>`;
+
+  const sec = s => `
+    <section class="sec" id="m-${s.id}">
+      <h3>${esc(s.name)} <span class="zh">${esc(s.zh)}</span></h3>
+      ${s.note ? `<p class="note">${esc(s.note)}</p>` : ""}
+      ${s.combos ? `<div class="combos">${s.combos.map(combo).join("")}</div>` : ""}
+      ${s.subhead ? `<h4>${esc(s.subhead)}</h4>` : ""}
+      ${s.subnote ? `<p class="note">${esc(s.subnote)}</p>` : ""}
+      ${s.combos2 ? `<div class="combos">${s.combos2.map(combo).join("")}</div>` : ""}
+      ${s.items ? `<ul class="items${s.items.every(i => !i[0]) ? " nozh" : ""}">${s.items.map(item).join("")}</ul>` : ""}
+    </section>`;
+
+  const M = window.MENU || [];
+  document.getElementById("menu-body").innerHTML = M.map(sec).join("");
+  document.getElementById("tabs").innerHTML = M.map(s => `<a href="#m-${s.id}">${esc(s.name)}</a>`).join("");
+
+  // Hours, with today marked in the restaurant's own time zone
+  const days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  const order = [2,3,4,5,6,0,1];
+  const parts = new Intl.DateTimeFormat("en-US", {timeZone:"America/Los_Angeles", weekday:"long", hour:"numeric", minute:"numeric", hourCycle:"h23"}).formatToParts(new Date());
+  const get = t => parts.find(p => p.type === t)?.value;
+  const today = days.indexOf(get("weekday"));
+  const mins = (+get("hour")) * 60 + (+get("minute"));
+  document.getElementById("hours").innerHTML = order.map(d => {
+    const off = d === 1;
+    return `<li class="${d === today ? "today" : ""}${off ? " off" : ""}"><span>${days[d]}</span><span>${off ? "Closed" : "11:00 AM – 8:30 PM"}</span></li>`;
+  }).join("");
+  const st = document.getElementById("status");
+  const open = today !== 1 && mins >= 660 && mins < 1230;
+  st.classList.toggle("closed", !open);
+  st.querySelector("span").textContent = open ? "Open now until 8:30 PM"
+    : today === 1 ? "Closed Mondays. Open Tuesday at 11:00 AM"
+    : mins < 660 ? "Opens today at 11:00 AM"
+    : (today === 0 ? "Closed for today. Open Tuesday at 11:00 AM" : "Closed for today. Open tomorrow at 11:00 AM");
+
+  // Highlight the menu tab for the section on screen
+  const tabs = [...document.querySelectorAll("#tabs a")];
+  const tabObs = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      tabs.forEach(a => {
+        const on = a.getAttribute("href") === "#" + e.target.id;
+        a.classList.toggle("on", on);
+        if (on) a.scrollIntoView({block:"nearest", inline:"nearest"});
+      });
+    });
+  }, {rootMargin:"-130px 0px -70% 0px"});
+  document.querySelectorAll(".sec").forEach(s => tabObs.observe(s));
+
+  // Printed menu pictures
+  const sets = {
+    dinner: {title:"Printed dinner menu", pics:[1,2,3,4,5].map(n => [`menu-images/dinner-${n}.jpg`, `Dinner menu page ${n}`])},
+    togo: {title:"Printed to-go menu", pics:[["menu-images/togo-inside.jpg","To-go menu, inside"],["menu-images/togo-outside.jpg","To-go menu, outside"]]}
+  };
+  const viewer = document.getElementById("viewer"), strip = document.getElementById("strip");
+  const count = document.getElementById("count");
+  let last = null;
+  const page = () => Math.round(strip.scrollLeft / Math.max(1, strip.clientWidth));
+  const showCount = () => { count.textContent = `${page() + 1} of ${strip.children.length}`; };
+  const go = d => strip.scrollTo({left:(page() + d) * strip.clientWidth, behavior:"smooth"});
+  const openSet = (key, btn) => {
+    const s = sets[key]; last = btn;
+    document.getElementById("viewer-title").textContent = s.title;
+    strip.innerHTML = s.pics.map(([src, alt]) => `<figure><img src="${src}" alt="${esc(alt)}" loading="lazy"></figure>`).join("");
+    viewer.classList.add("open"); document.body.style.overflow = "hidden";
+    strip.scrollLeft = 0; showCount(); document.getElementById("close").focus();
+  };
+  const closeViewer = () => { viewer.classList.remove("open"); document.body.style.overflow = ""; last?.focus(); };
+  document.querySelectorAll("[data-set]").forEach(b => b.addEventListener("click", () => openSet(b.dataset.set, b)));
+  document.getElementById("close").addEventListener("click", closeViewer);
+  document.getElementById("prev").addEventListener("click", () => go(-1));
+  document.getElementById("next").addEventListener("click", () => go(1));
+  strip.addEventListener("scroll", showCount, {passive:true});
+  addEventListener("keydown", e => {
+    if (!viewer.classList.contains("open")) return;
+    if (e.key === "Escape") closeViewer();
+    if (e.key === "ArrowLeft") go(-1);
+    if (e.key === "ArrowRight") go(1);
+  });
+
+  // Call button: first tap shows the number, second tap dials it
+  const call = document.getElementById("call");
+  call.addEventListener("click", e => {
+    if (call.dataset.shown) return;
+    e.preventDefault();
+    call.dataset.shown = "1";
+    call.textContent = "(559) 627-2273";
+    call.setAttribute("aria-label", "Call (559) 627-2273");
+  });
+
+  addEventListener("claude:export", e => e.detail?.setRows?.("#menu-body", M.flatMap(s => (s.items || []).map(i => ({Section:s.name, Chinese:i[0], Dish:i[1], Price:i[2], Spicy:i[3] ? "yes" : ""})))));
+}
+</script>
+</body>
+</html>
