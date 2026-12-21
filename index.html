@@ -116,6 +116,7 @@ header .call{min-height:40px;padding:6px 14px}
 .hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:18px}
 .hours li.today{color:var(--accent);font-weight:700}
 .hours li.off span:last-child{color:var(--soft)}
+.holiday{margin:18px 0 0;max-width:420px;padding:12px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);font-size:17px}
 .place{background:var(--red);color:var(--cream);border-radius:18px;padding:clamp(22px,3vw,36px)}
 .place address{font-style:normal;font-size:clamp(20px,2.2vw,26px);line-height:1.35;margin:14px 0 18px}
 .place .phone{font-size:clamp(24px,2.8vw,32px);font-weight:700;text-decoration:none;display:inline-block;margin-bottom:20px}
@@ -206,6 +207,7 @@ footer img{height:40px;width:auto}
       <div>
         <h2>Hours</h2>
         <ul class="hours" id="hours"></ul>
+        <p class="holiday" id="xmas"><b>Closed Christmas Day.</b> We'll be closed on Friday, December 25, 2026, and back to regular hours on Saturday, December 26.</p>
         <p class="note" style="color:var(--soft);margin-top:14px">Lunch menu 11:00 AM to 4:00 PM.</p>
       </div>
       <div class="place">
@@ -284,7 +286,7 @@ footer img{height:40px;width:auto}
   // Hours, with today marked in the restaurant's own time zone
   const days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   const order = [2,3,4,5,6,0,1];
-  const parts = new Intl.DateTimeFormat("en-US", {timeZone:"America/Los_Angeles", weekday:"long", hour:"numeric", minute:"numeric", hourCycle:"h23"}).formatToParts(new Date());
+  const parts = new Intl.DateTimeFormat("en-US", {timeZone:"America/Los_Angeles", year:"numeric", month:"numeric", day:"numeric", weekday:"long", hour:"numeric", minute:"numeric", hourCycle:"h23"}).formatToParts(new Date());
   const get = t => parts.find(p => p.type === t)?.value;
   const today = days.indexOf(get("weekday"));
   const mins = (+get("hour")) * 60 + (+get("minute"));
@@ -293,9 +295,14 @@ footer img{height:40px;width:auto}
     return `<li class="${d === today ? "today" : ""}${off ? " off" : ""}"><span>${days[d]}</span><span>${off ? "Closed" : "11:00 AM – 8:30 PM"}</span></li>`;
   }).join("");
   const st = document.getElementById("status");
-  const open = today !== 1 && mins >= 660 && mins < 1230;
+  // Christmas closure: show the note until the day is over, and mark the day closed
+  const ymd = +get("year") * 10000 + +get("month") * 100 + +get("day");
+  const xmas = ymd === 20261225;
+  if (ymd > 20261225) document.getElementById("xmas").remove();
+  const open = !xmas && today !== 1 && mins >= 660 && mins < 1230;
   st.classList.toggle("closed", !open);
-  st.querySelector("span").textContent = open ? "Open now until 8:30 PM"
+  st.querySelector("span").textContent = xmas ? "Closed today for Christmas. Open tomorrow at 11:00 AM"
+    : open ? "Open now until 8:30 PM"
     : today === 1 ? "Closed Mondays. Open Tuesday at 11:00 AM"
     : mins < 660 ? "Opens today at 11:00 AM"
     : (today === 0 ? "Closed for today. Open Tuesday at 11:00 AM" : "Closed for today. Open tomorrow at 11:00 AM");
